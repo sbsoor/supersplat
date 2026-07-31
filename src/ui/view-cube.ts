@@ -32,8 +32,8 @@ class ViewCube extends Container {
             const circle = document.createElementNS(svg.namespaceURI, 'circle') as SVGCircleElement;
             circle.setAttribute('fill', fill ? color : '#222');
             circle.setAttribute('stroke', color);
-            circle.setAttribute('stroke-width', '2');
-            circle.setAttribute('r', '10');
+            circle.setAttribute('stroke-width', '1.5');
+            circle.setAttribute('r', '7');
             circle.setAttribute('cx', '0');
             circle.setAttribute('cy', '0');
             circle.setAttribute('pointer-events', 'all');
@@ -42,11 +42,13 @@ class ViewCube extends Container {
 
             if (text) {
                 const t = document.createElementNS(svg.namespaceURI, 'text') as SVGTextElement;
-                t.setAttribute('font-size', '10');
+                t.setAttribute('font-size', '6');
                 t.setAttribute('font-family', 'Arial');
                 t.setAttribute('font-weight', 'bold');
                 t.setAttribute('text-anchor', 'middle');
-                t.setAttribute('alignment-baseline', 'central');
+                // dy=0.35em（约半大写字高）：alphabetic 基线下移使大写字母光学居中，
+                // 比 alignment-baseline 在新旧 Chromium（Qt WebEngine/ArkWeb）上都可靠
+                t.setAttribute('dy', '0.35em');
                 t.textContent = text;
                 result.appendChild(t);
             }
@@ -61,14 +63,14 @@ class ViewCube extends Container {
         const line = (color: string) => {
             const result = document.createElementNS(svg.namespaceURI, 'line') as SVGLineElement;
             result.setAttribute('stroke', color);
-            result.setAttribute('stroke-width', '2');
+            result.setAttribute('stroke-width', '1.5');
             group.appendChild(result);
             return result;
         };
 
-        const r = '#f44';
-        const g = '#4f4';
-        const b = '#77f';
+        const r = '#da5757';
+        const g = '#57da57';
+        const b = '#8585e4';
 
         const shapes = {
             nx: circle(r, false),
@@ -126,12 +128,12 @@ class ViewCube extends Container {
                 mat4.getZ(vecz);
 
                 const transform = (group: SVGElement, x: number, y: number) => {
-                    group.setAttribute('transform', `translate(${x * 40}, ${y * 40})`);
+                    group.setAttribute('transform', `translate(${x * 28}, ${y * 28})`);
                 };
 
                 const x2y2 = (line: SVGLineElement, x: number, y: number) => {
-                    line.setAttribute('x2', (x * 40).toString());
-                    line.setAttribute('y2', (y * 40).toString());
+                    line.setAttribute('x2', (x * 28).toString());
+                    line.setAttribute('y2', (y * 28).toString());
                 };
 
                 transform(shapes.px, vecx.x, -vecx.y);
