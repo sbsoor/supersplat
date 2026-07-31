@@ -3,7 +3,9 @@
 #bottom-toolbar {
     position: absolute;
     left: 50%;
-    bottom: 24px;
+    // Passed L1/L2/L3 Escort: 距边框减半（用户定制 24→12）——曾打在 dist
+    // 产物上被重建冲掉，现钉在源码（R9 视觉规范）
+    bottom: 12px;
     height: 48px;
     transform: translate(-50%, 0);
     padding: 0px 8px;

@@ -2,7 +2,9 @@
 
 #right-toolbar {
     position: absolute;
-    right: 24px;
+    // Passed L1/L2/L3 Escort: 距边框减半（用户定制 24→12）——曾打在 dist
+    // 产物上被重建冲掉，现钉在源码（R9 视觉规范）
+    right: 12px;
     top: 50%;
     width: 48px;
     transform: translate(0, -50%);
